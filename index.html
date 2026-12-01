@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Matheus Pedrosa builds backend systems, AI agents, and computer vision applications.">
+  <meta name="theme-color" content="#121619">
+  <title>Matheus Pedrosa — Software Engineer</title>
+  <link rel="canonical" href="https://matheus-pedrosa30.github.io/">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="shell site-header">
+    <a class="wordmark" href="./">matheus<span>.</span>pedrosa</a>
+    <nav aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="intro">
+      <div>
+        <p class="label accent">Software engineer · Brazil</p>
+        <h1 id="intro">Matheus<br>Pedrosa<span>.</span></h1>
+      </div>
+      <div class="hero-details">
+        <p>I build backend systems, AI agents, and computer vision applications.</p>
+        <a class="button" href="#projects">Explore projects</a>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected projects</h2>
+
+      <article class="project featured">
+        <div class="project-name">
+          <p class="label accent">AI agents · Developer tooling</p>
+          <h3>AgentCI</h3>
+          <p class="muted">End-to-end integration in progress</p>
+        </div>
+        <div class="project-details">
+          <p>An AI agent that analyzes failed CI runs, proposes patches, and validates them in isolated environments.</p>
+          <ol class="pipeline" aria-label="AgentCI repair pipeline">
+            <li>Signed webhook</li>
+            <li>SQLite queue</li>
+            <li>Docker validation</li>
+          </ol>
+          <p class="muted">The queue persists eligible failures. Validation uses Docker images pinned by digest to keep the runtime reproducible.</p>
+          <a href="https://github.com/Matheus-Pedrosa30/agentci">View AgentCI on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-name">
+          <p class="label accent">Compilers · Developer tooling</p>
+          <h3>c3-compiler</h3>
+        </div>
+        <div class="project-details">
+          <p>Compiles a declarative TypeScript DSL into native Construct 3 Event Sheets so game logic can be reviewed and versioned as code.</p>
+          <p class="muted">Assigns unique IDs, writes output atomically, and registers the generated sheets in the project manifest.</p>
+          <a href="https://github.com/Matheus-Pedrosa30/c3-compiler">View c3-compiler on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-name">
+          <p class="label accent">Computer vision · Backend</p>
+          <h3>DriveTime</h3>
+          <p class="muted">Private project</p>
+        </div>
+        <div class="project-details">
+          <p>Uses real-time computer vision to measure drive-thru service times, with a multi-tenant cloud platform built with NestJS, Prisma, PostgreSQL, and React.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <div>
+        <p>I’m studying Applied and Computational Mathematics at UNICAMP and have around two years of software engineering experience. I have C2 English proficiency and am open to remote roles.</p>
+        <p class="label accent stack-label">Stack</p>
+        <p class="muted">TypeScript · Python · NestJS · FastAPI · React · PostgreSQL · Docker · PyTorch · OpenCV</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell contact" id="contact">
+    <h2>Get in touch</h2>
+    <ul>
+      <li><a href="mailto:m296121@dac.unicamp.br">m296121@dac.unicamp.br</a></li>
+      <li><a href="https://linkedin.com/in/matheus-pedrosa">LinkedIn</a></li>
+      <li><a href="https://github.com/Matheus-Pedrosa30">GitHub</a></li>
+    </ul>
+  </footer>
+</body>
+</html>
