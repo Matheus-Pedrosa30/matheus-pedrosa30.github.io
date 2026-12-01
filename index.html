@@ -1,18 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Matheus Pedrosa builds backend systems, AI agents, and computer vision applications.">
-  <meta name="theme-color" content="#121619">
+  <meta name="theme-color" content="#000000">
   <title>Matheus Pedrosa — Software Engineer</title>
   <link rel="canonical" href="https://matheus-pedrosa30.github.io/">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="./styles_vercel.css" media="all">
+  <link id="dark-styles" rel="stylesheet" href="./styles.css" media="all">
+  <link id="light-styles" rel="stylesheet" href="./styles2.css" media="not all">
+  <link rel="stylesheet" href="./src/portfolio.css">
+  <script>
+    const theme = new URLSearchParams(location.search).get('tema');
+    if (theme === 'original') {
+      document.documentElement.classList.remove('dark');
+      document.querySelector('meta[name="theme-color"]').content = '#121619';
+    }
+    if (theme === 'minimalista' || location.pathname === '/minimalista') {
+      document.documentElement.classList.remove('dark');
+      document.getElementById('dark-styles').media = 'not all';
+      document.getElementById('light-styles').media = 'all';
+      document.querySelector('meta[name="theme-color"]').content = '#f7f6f3';
+    }
+  </script>
+  <script type="module" src="./src/building-now.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="shell site-header">
-    <a class="wordmark" href="./">matheus<span>.</span>pedrosa</a>
+    <a class="wordmark" href="#">matheus<span>.</span>pedrosa</a>
     <nav aria-label="Main navigation">
       <a href="#projects">Projects</a>
       <a href="#about">About</a>
@@ -32,6 +49,14 @@
       </div>
     </section>
 
+    <section class="building-now" aria-labelledby="building-title">
+      <h2 class="label" id="building-title">Building now</h2>
+      <div class="building-now__line" id="building-line">
+        <p>Building APIs for web apps.</p>
+      </div>
+      <button class="building-now__toggle" id="building-toggle" type="button" aria-controls="building-line" hidden>Pause animation</button>
+    </section>
+
     <section id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Selected projects</h2>
 
@@ -49,19 +74,18 @@
             <li>Docker validation</li>
           </ol>
           <p class="muted">The queue persists eligible failures. Validation uses Docker images pinned by digest to keep the runtime reproducible.</p>
-          <a href="https://github.com/Matheus-Pedrosa30/agentci">View AgentCI on GitHub</a>
+          <a href="https://github.com/Matheus-Pedrosa30/agentci" target="_blank" rel="noopener">View AgentCI on GitHub</a>
         </div>
       </article>
 
       <article class="project">
         <div class="project-name">
-          <p class="label accent">Compilers · Developer tooling</p>
+          <p class="label accent">Compilers</p>
           <h3>c3-compiler</h3>
         </div>
         <div class="project-details">
-          <p>Compiles a declarative TypeScript DSL into native Construct 3 Event Sheets so game logic can be reviewed and versioned as code.</p>
-          <p class="muted">Assigns unique IDs, writes output atomically, and registers the generated sheets in the project manifest.</p>
-          <a href="https://github.com/Matheus-Pedrosa30/c3-compiler">View c3-compiler on GitHub</a>
+          <p>Compiles a TypeScript DSL into native Construct 3 Event Sheets. Assigns unique IDs, writes sheets atomically, and updates the project manifest.</p>
+          <a href="https://github.com/Matheus-Pedrosa30/c3-compiler" target="_blank" rel="noopener">View c3-compiler on GitHub</a>
         </div>
       </article>
 
@@ -69,10 +93,46 @@
         <div class="project-name">
           <p class="label accent">Computer vision · Backend</p>
           <h3>DriveTime</h3>
-          <p class="muted">Private project</p>
         </div>
         <div class="project-details">
           <p>Uses real-time computer vision to measure drive-thru service times, with a multi-tenant cloud platform built with NestJS, Prisma, PostgreSQL, and React.</p>
+          <p class="project-status muted">Private project</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-name">
+          <p class="label accent">Rust · Firefox extension</p>
+          <h3>MediaDownloader</h3>
+        </div>
+        <div class="project-details">
+          <p>Pairs a Firefox extension with a Rust desktop app to queue and track media downloads. A SQLite queue preserves pending jobs across restarts.</p>
+          <p class="project-status muted">Private project</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-name">
+          <p class="label accent">Python · Discord</p>
+          <h3>Stasis</h3>
+        </div>
+        <div class="project-details">
+          <p>A modular Python bot for Discord with voice-channel audio playback.</p>
+          <a href="https://github.com/Matheus-Pedrosa30/stasis" target="_blank" rel="noopener">View Stasis on GitHub</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="contributions" id="contributions" aria-labelledby="contributions-title">
+      <h2 id="contributions-title">Contributions</h2>
+      <article class="project contribution">
+        <div class="project-name">
+          <p class="label accent">Backend · Multi-tenant ERP</p>
+          <h3>Zenith Manager</h3>
+          <p class="muted">Private team project</p>
+        </div>
+        <div class="project-details">
+          <p>Added integration tests for dashboard APIs and updated the local development setup to support multiple tenants running at once.</p>
         </div>
       </article>
     </section>
@@ -91,8 +151,8 @@
     <h2>Get in touch</h2>
     <ul>
       <li><a href="mailto:m296121@dac.unicamp.br">m296121@dac.unicamp.br</a></li>
-      <li><a href="https://linkedin.com/in/matheus-pedrosa">LinkedIn</a></li>
-      <li><a href="https://github.com/Matheus-Pedrosa30">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/matheus-crescencio-pedrosa-5169a443b/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/Matheus-Pedrosa30" target="_blank" rel="noopener">GitHub</a></li>
     </ul>
   </footer>
 </body>
